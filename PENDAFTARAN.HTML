@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Formulir Pendaftaran Lomba 17 Agustus 2025</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to bottom, #ff0000 50%, #ffffff 50%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .form-container {
+      background-color: rgba(255, 255, 255, 0.95);
+      padding: 30px 40px;
+      border-radius: 15px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.3);
+      width: 100%;
+      max-width: 500px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #d40000;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      box-sizing: border-box;
+    }
+
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      background-color: #d40000;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #a70000;
+    }
+
+    .success {
+      margin-top: 20px;
+      color: green;
+      font-weight: bold;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+    <h2>Pendaftaran Lomba 17 Agustus 2025</h2>
+    
+    <form id="lombaForm">
+      <label for="nama">Nama Lengkap</label>
+      <input type="text" id="nama" name="nama" required>
+
+      <label for="usia">Usia</label>
+      <input type="number" id="usia" name="usia" required>
+
+      <label for="lomba">Pilih Jenis Lomba</label>
+      <select id="lomba" name="lomba" required>
+        <option value="">-- Pilih Lomba --</option>
+        <option value="Balap Karung">Balap Karung</option>
+        <option value="Makan Kerupuk">Makan Kerupuk</option>
+        <option value="Tarik Tambang">Tarik Tambang</option>
+        <option value="Panjat Pinang">Panjat Pinang</option>
+        <option value="volly air">volly air</option>
+      </select>
+
+      <label for="alamat">Alamat</label>
+      <input type="text" id="alamat" name="alamat" required>
+
+      <button type="submit">Daftar</button>
+    </form>
+
+    <div class="success" id="successMessage" style="display: none;">
+      Pendaftaran berhasil! Sampai jumpa di lomba! 🇮🇩
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('lombaForm');
+    const successMessage = document.getElementById('successMessage');
+
+    form.addEventListener('submit', function(event) {
+      event.preventDefault(); // Mencegah reload halaman
+      successMessage.style.display = 'block';
+      form.reset(); // Mengosongkan form
+    });
+  </script>
+
+</body>
+</html>
